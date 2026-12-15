@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Used to / Didn't use to</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif}
+main{max-width:700px;margin:auto}
+h1{text-align:center;color:#7dd3fc}
+.sub{text-align:center;color:#aab7ca}
+.card{background:#1e293b;padding:18px;border-radius:14px;margin:15px 0}
+.question{font-size:17px;font-weight:bold;margin-bottom:13px}
+label{display:block;background:#29384e;padding:12px;margin:8px 0;border-radius:9px;cursor:pointer}
+input{margin-right:8px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:#0284c7;color:white;font-size:17px;font-weight:bold;margin-top:12px}
+#result{text-align:center;font-size:22px;font-weight:bold;margin:20px}
+.explain{margin-top:12px;color:#cbd5e1}
+</style>
+</head>
+<body>
+<main>
+<h1>Used to / Didn't use to</h1>
+<p class="sub">English Grammar Test · 9 Class</p>
+<div id="quiz"></div>
+<button onclick="checkAnswers()">Проверить ответы</button>
+<div id="result"></div>
+<button onclick="location.reload()">Пройти заново</button>
+</main>
+<script>
+const questions=[
+["I ___ play football every day when I was younger.",["use to","used to","was used to"],1,"В утверждении используем used to."],
+["She didn't ___ like coffee.",["used to","use to","uses to"],1,"После didn't используем use to без -d."],
+["___ you use to live in Kyiv?",["Did","Do","Were"],0,"Вопрос: Did + subject + use to."],
+["He ___ have long hair when he was a child.",["use to","used to","did used to"],1,"В утверждении используем used to."],
+["We didn't use to ___ TV much.",["watched","watching","watch"],2,"После use to нужен глагол без окончания."],
+["My dad ___ work in a bank.",["used to","use to","using to"],0,"Used to показывает привычку в прошлом."],
+["Did she use to ___ here?",["lived","live","living"],1,"После use to ставим начальную форму глагола."],
+["They ___ go to school by bus.",["used to","didn't used to","use"],0,"Правильная утвердительная форма — used to."],
+["I didn't use to ___ early.",["woke up","wake up","waking up"],1,"После didn't use to — начальная форма."],
+["___ he use to play tennis?",["Does","Did","Was"],1,"Для вопроса о прошлом используем Did."],
+["There ___ be a cinema here.",["used to","use to","did use"],0,"There used to be — раньше здесь был."],
+["She used to ___ very shy.",["is","being","be"],2,"После used to нужен be."],
+["I ___ eat vegetables, but now I do.",["didn't use to","didn't used to","not used to"],0,"Отрицание: didn't use to."],
+["Where did they use to ___?",["lived","live","living"],1,"После did use to — начальная форма."],
+["My brother used to ___ cartoons.",["watch","watched","watching"],0,"После used to используем watch."],
+["Did you use to ___ long hair?",["had","have","having"],1,"После use to — have."],
+["He didn't use to ___ so much.",["talked","talking","talk"],2,"После didn't use to — talk."],
+["We used to ___ near the park.",["lived","live","living"],1,"После used to — начальная форма."],
+["___ your friends use to visit you?",["Did","Do","Were"],0,"Вопрос о прошлой привычке начинается с Did."],
+["I used to be afraid of dogs, but now I ___.",["am not","didn't","don't"],0,"Сейчас я не боюсь — am not."]
+];
+const quiz=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="card";
+div.innerHTML=`<div class="question">${i+1}. ${q[0]}</div>`+
+q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}">${a}</label>`).join("")+
+`<div class="explain" id="e${i}" hidden></div>`;
+quiz.appendChild(div);
+});
+function checkAnswers(){
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name="q${i}"]:checked`);
+let explanation=document.getElementById("e"+i);
+let correct=selected && Number(selected.value)===q[2];
+if(correct)score++;
+explanation.hidden=false;
+explanation.innerHTML=(correct?"✅ Правильно!":"❌ Неправильно. Правильный ответ: <b>"+q[1][q[2]]+"</b>.")+"<br>"+q[3];
+});
+document.getElementById("result").textContent="Твой результат: "+score+" из 20";
+window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
